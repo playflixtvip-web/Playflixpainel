@@ -177,10 +177,11 @@
     const firebaseConfig = {
       apiKey: "AIzaSyA4iPFJh24411_LA9vRuP_2R-QtKmDFkpY",
       authDomain: "listafilmes-cb7f0.firebaseapp.com",
+      databaseURL: "https://listafilmes-cb7f0-default-rtdb.firebaseio.com",
       projectId: "listafilmes-cb7f0",
       storageBucket: "listafilmes-cb7f0.firebasestorage.app",
       messagingSenderId: "794771245301",
-      appId: "1:794771245301:web:42859f0db4ea4025565dbc"
+      appId: "1:794771245301:web:42059f0db4ea4025565dbc"
     };
 
     const DEFAULT_BASE_URL = "https://wpsistemas.online/#/checkout/pKDNXJN1Xl/";
@@ -213,7 +214,6 @@
       return limpo;
     }
 
-    // Aceita "2026-12-20" ou "20/12/2026"
     function analisarVencimento(valor) {
       const str = String(valor || "").trim();
       if (!str) return null;
