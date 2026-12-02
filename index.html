@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal do Cliente • Renovação</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --input: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --blue: #3b82f6;
+      --danger: #fca5a5;
+      --warn: #fcd34d;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    h1 { margin: 0 0 6px 0; font-size: 20px; }
+    p.sub { margin: 0 0 18px 0; font-size: 13px; color: var(--muted); }
+
+    .form-group { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--blue); }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary { background: var(--primary); color: #052e16; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+
+    .btn-outline {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
+    .box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--input);
+      border: 1px solid var(--border);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-exp { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .msg-erro { color: var(--danger); font-size: 13px; margin-top: 10px; word-break: break-word; }
+    .msg-info { color: var(--muted); font-size: 13px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- TELA DE LOGIN -->
+    <div id="telaLogin">
+      <h1>Área do Cliente</h1>
+      <p class="sub">Entre com seu e-mail e senha para consultar seu vencimento e renovar.</p>
+
+      <div class="form-group">
+        <label for="emailInput">E-mail</label>
+        <input id="emailInput" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="senhaInput">Senha</label>
+        <input id="senhaInput" type="password" autocomplete="current-password" placeholder="Sua senha" />
+      </div>
+
+      <button class="btn btn-primary" id="btnEntrar">Entrar</button>
+      <div id="erroLogin" class="msg-erro hidden"></div>
+    </div>
+
+    <!-- TELA DO CLIENTE LOGADO -->
+    <div id="telaCliente" class="hidden">
+      <h1>Minha Assinatura</h1>
+      <p class="sub" id="subCliente">Consultando dados da assinatura...</p>
+
+      <div id="areaAssinatura"></div>
+
+      <button class="btn btn-outline" id="btnSair">Sair</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      getDoc,
+      query,
+      where
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA4iPFJh24411_LA9vRuP_2R-QtKmDFkpY",
+      authDomain: "listafilmes-cb7f0.firebaseapp.com",
+      projectId: "listafilmes-cb7f0",
+      storageBucket: "listafilmes-cb7f0.firebasestorage.app",
+      messagingSenderId: "794771245301",
+      appId: "1:794771245301:web:42859f0db4ea4025565dbc"
+    };
+
+    const DEFAULT_BASE_URL = "https://wpsistemas.online/#/checkout/pKDNXJN1Xl/";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const telaLogin = document.getElementById("telaLogin");
+    const telaCliente = document.getElementById("telaCliente");
+    const erroLogin = document.getElementById("erroLogin");
+    const areaAssinatura = document.getElementById("areaAssinatura");
+    const subCliente = document.getElementById("subCliente");
+
+    let globalBaseUrl = DEFAULT_BASE_URL;
+
+    function normalizarBaseUrl(url) {
+      let limpo = String(url || "").trim();
+      if (!limpo) return DEFAULT_BASE_URL;
+      if (!limpo.endsWith("/")) limpo += "/";
+      return limpo;
+    }
+
+    function extrairId(valor) {
+      const limpo = String(valor || "").trim();
+      if (limpo.includes("/")) {
+        const partes = limpo.split("/").filter(Boolean);
+        return partes[partes.length - 1];
+      }
+      return limpo;
+    }
+
+    // Aceita "2026-12-20" ou "20/12/2026"
+    function analisarVencimento(valor) {
+      const str = String(valor || "").trim();
+      if (!str) return null;
+
+      let dia, mes, ano;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+        [ano, mes, dia] = str.split("-").map(Number);
+      } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(str)) {
+        [dia, mes, ano] = str.split("/").map(Number);
+      } else {
+        return { textoData: str, statusTexto: "Ativo", classeBadge: "badge-ok" };
+      }
+
+      const dataVenc = new Date(ano, mes - 1, dia, 23, 59, 59);
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const diffDias = Math.ceil((dataVenc - hoje) / (1000 * 60 * 60 * 24)) - 1;
+      const textoData = `${String(dia).padStart(2, "0")}/${String(mes).padStart(2, "0")}/${ano}`;
+
+      if (diffDias < 0) {
+        return { textoData, statusTexto: "Vencido", classeBadge: "badge-exp" };
+      }
+      if (diffDias === 0) {
+        return { textoData, statusTexto: "Vence hoje", classeBadge: "badge-warn" };
+      }
+      if (diffDias <= 3) {
+        return { textoData, statusTexto: `Vence em ${diffDias} dia(s)`, classeBadge: "badge-warn" };
+      }
+      return { textoData, statusTexto: "Ativo", classeBadge: "badge-ok" };
+    }
+
+    async function obterBaseUrlGlobal() {
+      try {
+        const snap = await getDoc(doc(db, "configuracoes", "checkout"));
+        if (snap.exists() && snap.data().baseUrl) {
+          globalBaseUrl = normalizarBaseUrl(snap.data().baseUrl);
+        }
+      } catch (e) {
+        globalBaseUrl = DEFAULT_BASE_URL;
+      }
+    }
+
+    async function carregarAssinaturaUsuario(email) {
+      subCliente.textContent = "Dados da sua assinatura e link de renovação.";
+      areaAssinatura.innerHTML = `<div class="box"><span class="msg-info">Carregando assinatura...</span></div>`;
+
+      await obterBaseUrlGlobal();
+
+      try {
+        const q = query(
+          collection(db, "clientes_renovacao"),
+          where("email", "==", String(email).toLowerCase())
+        );
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          areaAssinatura.innerHTML = `
+            <div class="box">
+              <span class="msg-erro">Nenhuma assinatura encontrada para esta conta. Entre em contato com o suporte.</span>
+            </div>`;
+          return;
+        }
+
+        const cards = [];
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          const checkoutId = extrairId(data.checkoutId);
+          const baseCliente = data.baseUrl ? normalizarBaseUrl(data.baseUrl) : globalBaseUrl;
+          const linkFinal = checkoutId ? baseCliente + encodeURIComponent(checkoutId) : "";
+          const infoVenc = analisarVencimento(data.vencimento);
+
+          cards.push({ linkFinal, infoVenc });
+        });
+
+        areaAssinatura.innerHTML = cards.map((item, idx) => `
+          <div class="box">
+            ${cards.length > 1 ? `<div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Assinatura #${idx + 1}</div>` : ""}
+            ${item.infoVenc ? `
+              <div class="status-row">
+                <span>Vencimento: <strong>${item.infoVenc.textoData}</strong></span>
+                <span class="badge ${item.infoVenc.classeBadge}">${item.infoVenc.statusTexto}</span>
+              </div>
+            ` : ""}
+            ${item.linkFinal ? `
+              <a class="btn btn-primary" href="${item.linkFinal}" target="_blank" rel="noopener">
+                Renovar Agora
+              </a>
+            ` : `<span class="msg-erro">ID de renovação não configurado.</span>`}
+          </div>
+        `).join("");
+      } catch (e) {
+        areaAssinatura.innerHTML = `
+          <div class="box">
+            <span class="msg-erro">Erro ao consultar Firestore (${e.code || "verifique as regras"}).</span>
+          </div>`;
+      }
+    }
+
+    async function fazerLogin() {
+      const email = document.getElementById("emailInput").value.trim();
+      const senha = document.getElementById("senhaInput").value;
+      erroLogin.classList.add("hidden");
+
+      if (!email || !senha) {
+        erroLogin.textContent = "Preencha e-mail e senha.";
+        erroLogin.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        await signInWithEmailAndPassword(auth, email, senha);
+        document.getElementById("senhaInput").value = "";
+      } catch (e) {
+        const mapaErros = {
+          "auth/invalid-credential": "E-mail ou senha incorretos (ou usuário ainda não criado no Firebase).",
+          "auth/user-not-found": "Usuário não encontrado no Firebase Authentication.",
+          "auth/wrong-password": "Senha incorreta.",
+          "auth/operation-not-allowed": "Ative o login por E-mail/Senha no Console do Firebase.",
+          "auth/unauthorized-domain": "Domínio não autorizado no Firebase (abra via localhost ou hospedagem)."
+        };
+        erroLogin.textContent = mapaErros[e.code] || `Erro ao entrar: ${e.code || e.message}`;
+        erroLogin.classList.remove("hidden");
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email) {
+        telaLogin.classList.add("hidden");
+        telaCliente.classList.remove("hidden");
+        carregarAssinaturaUsuario(user.email);
+      } else {
+        telaCliente.classList.add("hidden");
+        telaLogin.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btnEntrar").addEventListener("click", fazerLogin);
+    document.getElementById("senhaInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fazerLogin();
+    });
+    document.getElementById("btnSair").addEventListener("click", () => signOut(auth));
+  </script>
+</body>
+</html>
