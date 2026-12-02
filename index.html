@@ -3,359 +3,845 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal do Cliente • Renovação</title>
+  <meta name="theme-color" content="#070b14" />
+  <title>Portal do Cliente • Renovação de Acesso</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --input: #0b1220;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #22c55e;
-      --primary-hover: #16a34a;
-      --blue: #3b82f6;
-      --danger: #fca5a5;
-      --warn: #fcd34d;
+      --bg-base: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-surface: rgba(9, 14, 26, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --border-focus: #3b82f6;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fca5a5;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(52, 211, 153, 0.35);
+      --success-text: #6ee7b7;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 246, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 95%, rgba(16, 185, 129, 0.11), transparent 60%);
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 20px 16px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .card {
+      position: relative;
       width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      max-width: 420px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 32px 24px 26px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
     }
 
-    h1 { margin: 0 0 6px 0; font-size: 20px; }
-    p.sub { margin: 0 0 18px 0; font-size: 13px; color: var(--muted); }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.7), rgba(52, 211, 153, 0.45), transparent);
+    }
 
-    .form-group { margin-bottom: 12px; }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #60a5fa;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.45);
+    }
+
+    .brand-icon.verified {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.12));
+      border-color: rgba(52, 211, 153, 0.32);
+      color: #34d399;
+    }
+
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.24);
+    }
+
+    .status-pill.verified {
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
 
     label {
       display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.01em;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: color 0.2s;
+    }
+
+    .link-btn:hover:not(:disabled) {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    .link-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
     input {
       width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--input);
-      color: var(--text);
-      font-size: 15px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.94rem;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
-    input:focus { border-color: var(--blue); }
+    input.has-toggle {
+      padding-right: 44px;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    input:focus {
+      border-color: var(--border-focus);
+      background: rgba(9, 14, 26, 0.98);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .toggle-pass:hover {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    .toggle-pass svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .account-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .account-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .account-avatar svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .account-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .account-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .account-email {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 13.5px 16px;
       border: none;
-      border-radius: 8px;
+      border-radius: 13px;
+      font-size: 0.93rem;
       font-weight: 600;
-      font-size: 15px;
       cursor: pointer;
+      transition: background-color 0.2s, transform 0.12s, opacity 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-align: center;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .btn-primary { background: var(--primary); color: #052e16; }
-    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.78);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.85);
+      border-color: rgba(148, 163, 184, 0.36);
+    }
 
     .btn-outline {
-      margin-top: 12px;
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      padding: 10px 14px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-size: 0.85rem;
+      padding: 11px 14px;
     }
 
-    .box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: var(--input);
-      border: 1px solid var(--border);
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
     }
 
-    .status-row {
+    .alert {
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .loader {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 10px;
-      font-size: 13px;
+      justify-content: center;
+      gap: 12px;
+      padding: 36px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
     }
 
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(148, 163, 184, 0.2);
+      border-top-color: var(--blue-500);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
     }
-    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-    .badge-exp { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
-    .msg-erro { color: var(--danger); font-size: 13px; margin-top: 10px; word-break: break-word; }
-    .msg-info { color: var(--muted); font-size: 13px; }
-    .hidden { display: none; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <!-- TELA DE LOGIN -->
-    <div id="telaLogin">
-      <h1>Área do Cliente</h1>
-      <p class="sub">Entre com seu e-mail e senha para consultar seu vencimento e renovar.</p>
-
-      <div class="form-group">
-        <label for="emailInput">E-mail</label>
-        <input id="emailInput" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" />
-      </div>
-
-      <div class="form-group">
-        <label for="senhaInput">Senha</label>
-        <input id="senhaInput" type="password" autocomplete="current-password" placeholder="Sua senha" />
-      </div>
-
-      <button class="btn btn-primary" id="btnEntrar">Entrar</button>
-      <div id="erroLogin" class="msg-erro hidden"></div>
+  <main class="card">
+    <!-- Loading -->
+    <div id="loading-view" class="loader">
+      <div class="spinner"></div>
+      <span>Carregando seu acesso...</span>
     </div>
 
-    <!-- TELA DO CLIENTE LOGADO -->
-    <div id="telaCliente" class="hidden">
-      <h1>Minha Assinatura</h1>
-      <p class="sub" id="subCliente">Consultando dados da assinatura...</p>
+    <!-- Login View -->
+    <section id="login-view" class="hidden">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
 
-      <div id="areaAssinatura"></div>
+      <div class="badge-row">
+        <span class="status-pill">
+          <span class="dot"></span>
+          Portal do Cliente
+        </span>
+      </div>
 
-      <button class="btn btn-outline" id="btnSair">Sair</button>
-    </div>
-  </div>
+      <div class="header">
+        <h1>Área do Cliente</h1>
+        <p>Entre com seu e-mail e senha para acessar a renovação</p>
+      </div>
+
+      <div id="login-alert" class="alert alert-error" role="alert"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <div class="input-wrap">
+            <input type="email" id="email" placeholder="seuemail@exemplo.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="password">Senha</label>
+            <button type="button" id="btn-reset-pass" class="link-btn">Esqueci minha senha</button>
+          </div>
+          <div class="input-wrap">
+            <input type="password" id="password" class="has-toggle" placeholder="••••••••" required autocomplete="current-password" />
+            <button type="button" id="btn-toggle-pass" class="toggle-pass" aria-label="Mostrar ou ocultar senha">
+              <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login" class="btn btn-primary">
+          <span>Entrar</span>
+        </button>
+      </form>
+
+      <div class="footer-note">Acesso protegido por autenticação</div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" class="hidden">
+      <div class="brand-icon verified" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+
+      <div class="badge-row">
+        <span class="status-pill verified">
+          <span class="dot"></span>
+          Conta autenticada
+        </span>
+      </div>
+
+      <div class="header">
+        <h1>Renovação de Acesso</h1>
+        <p>Seu link exclusivo está pronto. Escolha uma opção abaixo</p>
+      </div>
+
+      <div id="dash-alert" class="alert" role="status"></div>
+
+      <div class="account-box">
+        <div class="account-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div class="account-meta">
+          <div class="account-label">Conta conectada</div>
+          <div id="user-email" class="account-email">-</div>
+        </div>
+      </div>
+
+      <div id="actions-container" class="hidden">
+        <a id="btn-go-site" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Ir para site de renovação</span>
+        </a>
+
+        <button type="button" id="btn-copy-link" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-btn-label">Copiar link</span>
+        </button>
+      </div>
+
+      <button type="button" id="btn-logout" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Sair da conta</span>
+      </button>
+    </section>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
       signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
+      sendPasswordResetEmail,
+      onAuthStateChanged,
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
-      collection,
-      getDocs,
       doc,
       getDoc,
+      collection,
       query,
-      where
+      where,
+      getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyA4iPFJh24411_LA9vRuP_2R-QtKmDFkpY",
+      apiKey: "AIzaSyA4iPFJh24411_LA9vRaP_2R-QtKmDFkpY",
       authDomain: "listafilmes-cb7f0.firebaseapp.com",
-      databaseURL: "https://listafilmes-cb7f0-default-rtdb.firebaseio.com",
       projectId: "listafilmes-cb7f0",
       storageBucket: "listafilmes-cb7f0.firebasestorage.app",
-      messagingSenderId: "794771245301",
-      appId: "1:794771245301:web:42059f0db4ea4025565dbc"
+      messagingSenderId: "79477346307",
+      appId: "1:79477346307:web:ee091732cc1b0915565dbc"
     };
-
-    const DEFAULT_BASE_URL = "https://wpsistemas.online/#/checkout/pKDNXJN1Xl/";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const telaLogin = document.getElementById("telaLogin");
-    const telaCliente = document.getElementById("telaCliente");
-    const erroLogin = document.getElementById("erroLogin");
-    const areaAssinatura = document.getElementById("areaAssinatura");
-    const subCliente = document.getElementById("subCliente");
+    const loadingView = document.getElementById("loading-view");
+    const loginView = document.getElementById("login-view");
+    const dashboardView = document.getElementById("dashboard-view");
+    const loginForm = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const btnTogglePass = document.getElementById("btn-toggle-pass");
+    const btnResetPass = document.getElementById("btn-reset-pass");
+    const eyeIcon = document.getElementById("eye-icon");
+    const loginAlert = document.getElementById("login-alert");
+    const btnLogin = document.getElementById("btn-login");
+    const dashAlert = document.getElementById("dash-alert");
+    const userEmailEl = document.getElementById("user-email");
+    const actionsContainer = document.getElementById("actions-container");
+    const btnGoSite = document.getElementById("btn-go-site");
+    const btnCopyLink = document.getElementById("btn-copy-link");
+    const copyBtnLabel = document.getElementById("copy-btn-label");
+    const btnLogout = document.getElementById("btn-logout");
 
-    let globalBaseUrl = DEFAULT_BASE_URL;
+    let currentRenewalUrl = "";
 
-    function normalizarBaseUrl(url) {
-      let limpo = String(url || "").trim();
-      if (!limpo) return DEFAULT_BASE_URL;
-      if (!limpo.endsWith("/")) limpo += "/";
-      return limpo;
+    btnTogglePass.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      eyeIcon.innerHTML = isPassword
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    });
+
+    function showError(element, message) {
+      element.textContent = message;
+      element.className = "alert alert-error";
+      element.style.display = "block";
     }
 
-    function extrairId(valor) {
-      const limpo = String(valor || "").trim();
-      if (limpo.includes("/")) {
-        const partes = limpo.split("/").filter(Boolean);
-        return partes[partes.length - 1];
-      }
-      return limpo;
+    function showSuccess(element, message) {
+      element.textContent = message;
+      element.className = "alert alert-success";
+      element.style.display = "block";
     }
 
-    function analisarVencimento(valor) {
-      const str = String(valor || "").trim();
-      if (!str) return null;
-
-      let dia, mes, ano;
-      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
-        [ano, mes, dia] = str.split("-").map(Number);
-      } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(str)) {
-        [dia, mes, ano] = str.split("/").map(Number);
-      } else {
-        return { textoData: str, statusTexto: "Ativo", classeBadge: "badge-ok" };
-      }
-
-      const dataVenc = new Date(ano, mes - 1, dia, 23, 59, 59);
-      const hoje = new Date();
-      hoje.setHours(0, 0, 0, 0);
-
-      const diffDias = Math.ceil((dataVenc - hoje) / (1000 * 60 * 60 * 24)) - 1;
-      const textoData = `${String(dia).padStart(2, "0")}/${String(mes).padStart(2, "0")}/${ano}`;
-
-      if (diffDias < 0) {
-        return { textoData, statusTexto: "Vencido", classeBadge: "badge-exp" };
-      }
-      if (diffDias === 0) {
-        return { textoData, statusTexto: "Vence hoje", classeBadge: "badge-warn" };
-      }
-      if (diffDias <= 3) {
-        return { textoData, statusTexto: `Vence em ${diffDias} dia(s)`, classeBadge: "badge-warn" };
-      }
-      return { textoData, statusTexto: "Ativo", classeBadge: "badge-ok" };
+    function hideAlert(element) {
+      element.style.display = "none";
+      element.textContent = "";
     }
 
-    async function obterBaseUrlGlobal() {
-      try {
-        const snap = await getDoc(doc(db, "configuracoes", "checkout"));
-        if (snap.exists() && snap.data().baseUrl) {
-          globalBaseUrl = normalizarBaseUrl(snap.data().baseUrl);
-        }
-      } catch (e) {
-        globalBaseUrl = DEFAULT_BASE_URL;
-      }
-    }
+    btnResetPass.addEventListener("click", async () => {
+      hideAlert(loginAlert);
+      const email = emailInput.value.trim();
 
-    async function carregarAssinaturaUsuario(email) {
-      subCliente.textContent = "Dados da sua assinatura e link de renovação.";
-      areaAssinatura.innerHTML = `<div class="box"><span class="msg-info">Carregando assinatura...</span></div>`;
-
-      await obterBaseUrlGlobal();
-
-      try {
-        const q = query(
-          collection(db, "clientes_renovacao"),
-          where("email", "==", String(email).toLowerCase())
-        );
-        const snap = await getDocs(q);
-
-        if (snap.empty) {
-          areaAssinatura.innerHTML = `
-            <div class="box">
-              <span class="msg-erro">Nenhuma assinatura encontrada para esta conta. Entre em contato com o suporte.</span>
-            </div>`;
-          return;
-        }
-
-        const cards = [];
-        snap.forEach((docSnap) => {
-          const data = docSnap.data();
-          const checkoutId = extrairId(data.checkoutId);
-          const baseCliente = data.baseUrl ? normalizarBaseUrl(data.baseUrl) : globalBaseUrl;
-          const linkFinal = checkoutId ? baseCliente + encodeURIComponent(checkoutId) : "";
-          const infoVenc = analisarVencimento(data.vencimento);
-
-          cards.push({ linkFinal, infoVenc });
-        });
-
-        areaAssinatura.innerHTML = cards.map((item, idx) => `
-          <div class="box">
-            ${cards.length > 1 ? `<div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Assinatura #${idx + 1}</div>` : ""}
-            ${item.infoVenc ? `
-              <div class="status-row">
-                <span>Vencimento: <strong>${item.infoVenc.textoData}</strong></span>
-                <span class="badge ${item.infoVenc.classeBadge}">${item.infoVenc.statusTexto}</span>
-              </div>
-            ` : ""}
-            ${item.linkFinal ? `
-              <a class="btn btn-primary" href="${item.linkFinal}" target="_blank" rel="noopener">
-                Renovar Agora
-              </a>
-            ` : `<span class="msg-erro">ID de renovação não configurado.</span>`}
-          </div>
-        `).join("");
-      } catch (e) {
-        areaAssinatura.innerHTML = `
-          <div class="box">
-            <span class="msg-erro">Erro ao consultar Firestore (${e.code || "verifique as regras"}).</span>
-          </div>`;
-      }
-    }
-
-    async function fazerLogin() {
-      const email = document.getElementById("emailInput").value.trim();
-      const senha = document.getElementById("senhaInput").value;
-      erroLogin.classList.add("hidden");
-
-      if (!email || !senha) {
-        erroLogin.textContent = "Preencha e-mail e senha.";
-        erroLogin.classList.remove("hidden");
+      if (!email) {
+        showError(loginAlert, "Digite seu e-mail no campo acima para receber o link de redefinição.");
+        emailInput.focus();
         return;
       }
 
+      btnResetPass.disabled = true;
+      const originalLabel = btnResetPass.textContent;
+      btnResetPass.textContent = "Enviando...";
+
       try {
-        await signInWithEmailAndPassword(auth, email, senha);
-        document.getElementById("senhaInput").value = "";
-      } catch (e) {
-        const mapaErros = {
-          "auth/invalid-credential": "E-mail ou senha incorretos (ou usuário ainda não criado no Firebase).",
-          "auth/user-not-found": "Usuário não encontrado no Firebase Authentication.",
-          "auth/wrong-password": "Senha incorreta.",
-          "auth/operation-not-allowed": "Ative o login por E-mail/Senha no Console do Firebase.",
-          "auth/unauthorized-domain": "Domínio não autorizado no Firebase (abra via localhost ou hospedagem)."
-        };
-        erroLogin.textContent = mapaErros[e.code] || `Erro ao entrar: ${e.code || e.message}`;
-        erroLogin.classList.remove("hidden");
+        await sendPasswordResetEmail(auth, email);
+        showSuccess(
+          loginAlert,
+          "Se este e-mail estiver cadastrado, enviamos um link para redefinir a senha. Confira sua caixa de entrada e o spam."
+        );
+      } catch (error) {
+        console.error("Erro ao enviar e-mail de redefinição:", error);
+        if (error.code === "auth/invalid-email") {
+          showError(loginAlert, "Digite um endereço de e-mail válido.");
+        } else if (error.code === "auth/too-many-requests") {
+          showError(loginAlert, "Muitas solicitações. Aguarde alguns minutos e tente novamente.");
+        } else {
+          showSuccess(
+            loginAlert,
+            "Se este e-mail estiver cadastrado, enviamos um link para redefinir a senha. Confira sua caixa de entrada e o spam."
+          );
+        }
+      } finally {
+        btnResetPass.disabled = false;
+        btnResetPass.textContent = originalLabel;
+      }
+    });
+
+    function buildRenewalUrl(baseUrl, checkoutId) {
+      const cleanBase = String(baseUrl || "").trim();
+      const cleanCheckout = String(checkoutId || "").trim();
+
+      if (!cleanBase) return "";
+      if (!cleanCheckout) return cleanBase;
+
+      if (cleanBase.includes("{checkout}") || cleanBase.includes("{checkoutId}")) {
+        return cleanBase
+          .replace("{checkout}", encodeURIComponent(cleanCheckout))
+          .replace("{checkoutId}", encodeURIComponent(cleanCheckout));
+      }
+
+      if (cleanBase.endsWith("/") || cleanBase.endsWith("=") || cleanBase.endsWith("?")) {
+        return `${cleanBase}${encodeURIComponent(cleanCheckout)}`;
+      }
+
+      return `${cleanBase}/${encodeURIComponent(cleanCheckout)}`;
+    }
+
+    async function loadClientData(user) {
+      hideAlert(dashAlert);
+      actionsContainer.classList.add("hidden");
+      currentRenewalUrl = "";
+
+      try {
+        let clientData = null;
+
+        const docRef = doc(db, "clientes_renovacao", user.uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          clientData = docSnap.data();
+        } else if (user.email) {
+          const normalizedEmail = user.email.trim().toLowerCase();
+          const q = query(
+            collection(db, "clientes_renovacao"),
+            where("email", "==", normalizedEmail)
+          );
+          const querySnap = await getDocs(q);
+          if (!querySnap.empty) {
+            clientData = querySnap.docs[0].data();
+          }
+        }
+
+        if (!clientData) {
+          showError(
+            dashAlert,
+            "Não encontramos um cadastro de renovação vinculado à sua conta."
+          );
+          return;
+        }
+
+        const baseUrl = clientData.baseUrl || "";
+        const checkoutId = clientData.checkoutId || clientData.checkout || "";
+        const fullUrl = buildRenewalUrl(baseUrl, checkoutId);
+
+        if (!fullUrl) {
+          showError(
+            dashAlert,
+            "Seu cadastro foi localizado, mas o link de renovação ainda não foi configurado."
+          );
+          return;
+        }
+
+        currentRenewalUrl = fullUrl;
+        btnGoSite.href = fullUrl;
+        actionsContainer.classList.remove("hidden");
+      } catch (error) {
+        console.error("Erro ao buscar dados no Firestore:", error);
+        showError(
+          dashAlert,
+          "Não foi possível carregar suas informações de renovação no momento."
+        );
       }
     }
 
-    onAuthStateChanged(auth, (user) => {
-      if (user && user.email) {
-        telaLogin.classList.add("hidden");
-        telaCliente.classList.remove("hidden");
-        carregarAssinaturaUsuario(user.email);
+    onAuthStateChanged(auth, async (user) => {
+      loadingView.classList.add("hidden");
+
+      if (user) {
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        userEmailEl.textContent = user.email || "-";
+        await loadClientData(user);
       } else {
-        telaCliente.classList.add("hidden");
-        telaLogin.classList.remove("hidden");
+        dashboardView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+        hideAlert(loginAlert);
       }
     });
 
-    document.getElementById("btnEntrar").addEventListener("click", fazerLogin);
-    document.getElementById("senhaInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") fazerLogin();
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(loginAlert);
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      btnLogin.disabled = true;
+      btnLogin.querySelector("span").textContent = "Entrando...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        loginForm.reset();
+        passwordInput.type = "password";
+      } catch (error) {
+        console.error("Erro de login:", error);
+        let msg = "Não foi possível entrar. Verifique seu e-mail e senha.";
+        if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
+          msg = "E-mail ou senha incorretos.";
+        } else if (error.code === "auth/too-many-requests") {
+          msg = "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
+        } else if (error.code) {
+          msg = `Erro ao autenticar: ${error.code}`;
+        }
+        showError(loginAlert, msg);
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.querySelector("span").textContent = "Entrar";
+      }
     });
-    document.getElementById("btnSair").addEventListener("click", () => signOut(auth));
+
+    function notifyCopied() {
+      copyBtnLabel.textContent = "Link copiado!";
+      showSuccess(dashAlert, "Link de renovação copiado para a área de transferência.");
+      setTimeout(() => {
+        copyBtnLabel.textContent = "Copiar link";
+        hideAlert(dashAlert);
+      }, 3000);
+    }
+
+    btnCopyLink.addEventListener("click", async () => {
+      if (!currentRenewalUrl) return;
+
+      try {
+        await navigator.clipboard.writeText(currentRenewalUrl);
+        notifyCopied();
+      } catch (err) {
+        const tempInput = document.createElement("input");
+        tempInput.value = currentRenewalUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        notifyCopied();
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      await signOut(auth);
+    });
   </script>
 </body>
 </html>
