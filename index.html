@@ -8,8 +8,8 @@
   <style>
     :root {
       --bg-base: #070b14;
-      --bg-card: rgba(15, 23, 42, 0.88);
-      --bg-surface: rgba(9, 14, 26, 0.85);
+      --bg-card: rgba(15, 23, 42, 0.9);
+      --bg-surface: rgba(9, 14, 26, 0.88);
       --border-subtle: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(148, 163, 184, 0.24);
       --border-focus: #3b82f6;
@@ -17,9 +17,6 @@
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --blue-500: #3b82f6;
-      --blue-600: #2563eb;
-      --emerald-500: #10b981;
-      --emerald-600: #059669;
       --danger-bg: rgba(239, 68, 68, 0.12);
       --danger-border: rgba(248, 113, 113, 0.35);
       --danger-text: #fca5a5;
@@ -46,7 +43,6 @@
       align-items: center;
       justify-content: center;
       padding: 20px 16px;
-      -webkit-font-smoothing: antialiased;
     }
 
     .card {
@@ -54,113 +50,67 @@
       width: 100%;
       max-width: 420px;
       background: var(--bg-card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
-      padding: 32px 24px 26px;
-      box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      padding: 30px 22px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
       overflow: hidden;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 14%;
-      right: 14%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.7), rgba(52, 211, 153, 0.45), transparent);
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 20px;
     }
 
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 14px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.14));
-      border: 1px solid rgba(96, 165, 250, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #60a5fa;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.45);
-    }
-
-    .brand-icon.verified {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.12));
-      border-color: rgba(52, 211, 153, 0.32);
-      color: #34d399;
-    }
-
-    .brand-icon svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .badge-row {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.73rem;
+    .tab-btn {
+      padding: 10px 8px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      background: rgba(59, 130, 246, 0.12);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.24);
+      cursor: pointer;
     }
 
-    .status-pill.verified {
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.28);
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.18);
+      color: var(--text-primary);
+      border: 1px solid rgba(96, 165, 250, 0.3);
     }
 
     .header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .header h1 {
-      font-size: 1.48rem;
+      font-size: 1.42rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
     .header p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     label {
@@ -168,7 +118,7 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: #cbd5e1;
-      letter-spacing: 0.01em;
+      margin-bottom: 6px;
     }
 
     .label-row label {
@@ -182,41 +132,17 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 2px 4px;
-      border-radius: 6px;
-      transition: color 0.2s;
-    }
-
-    .link-btn:hover:not(:disabled) {
-      color: #93c5fd;
-      text-decoration: underline;
-    }
-
-    .link-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
     }
 
     input {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 13px;
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    }
-
-    input.has-toggle {
-      padding-right: 44px;
     }
 
     input::placeholder {
@@ -225,68 +151,7 @@
 
     input:focus {
       border-color: var(--border-focus);
-      background: rgba(9, 14, 26, 0.98);
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
-    }
-
-    .toggle-pass {
-      position: absolute;
-      right: 10px;
-      width: 32px;
-      height: 32px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: color 0.2s, background-color 0.2s;
-    }
-
-    .toggle-pass:hover {
-      color: var(--text-primary);
-      background: rgba(148, 163, 184, 0.1);
-    }
-
-    .toggle-pass svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .account-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 15px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .account-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      color: #60a5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .account-avatar svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .account-meta {
-      min-width: 0;
-      flex: 1;
     }
 
     .account-label {
@@ -298,40 +163,80 @@
       margin-bottom: 2px;
     }
 
-    .account-email {
-      font-size: 0.9rem;
+    .access-info-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .access-value {
+      font-size: 0.88rem;
       font-weight: 600;
+      font-family: Consolas, monospace;
       color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: break-all;
+      min-height: 20px;
+    }
+
+    .creds-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .creds-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .print-box {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .print-text {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .print-contact {
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #93c5fd;
     }
 
     .btn {
       width: 100%;
-      padding: 13.5px 16px;
+      padding: 13px 16px;
       border: none;
       border-radius: 13px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.12s, opacity 0.2s, border-color 0.2s, box-shadow 0.2s;
       text-align: center;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-
-    .btn:active {
-      transform: scale(0.985);
+    .btn:last-child {
+      margin-bottom: 0;
     }
 
     .btn:disabled {
@@ -342,57 +247,37 @@
     .btn-primary {
       background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
       color: #ffffff;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
-      margin-top: 4px;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    .btn-whatsapp {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
     }
 
     .btn-success {
       background: linear-gradient(180deg, #10b981 0%, #059669 100%);
       color: #ffffff;
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
-      margin-bottom: 10px;
-    }
-
-    .btn-success:hover {
-      background: linear-gradient(180deg, #059669 0%, #047857 100%);
     }
 
     .btn-secondary {
-      background: rgba(30, 41, 59, 0.78);
+      background: rgba(30, 41, 59, 0.85);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
-      margin-bottom: 10px;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(51, 65, 85, 0.85);
-      border-color: rgba(148, 163, 184, 0.36);
     }
 
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      margin-top: 8px;
       font-size: 0.85rem;
-      padding: 11px 14px;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
+      margin-bottom: 0;
     }
 
     .alert {
       padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 0.85rem;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
       display: none;
       line-height: 1.45;
     }
@@ -407,13 +292,6 @@
       background: var(--success-bg);
       border: 1px solid var(--success-border);
       color: var(--success-text);
-    }
-
-    .footer-note {
-      margin-top: 18px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
     }
 
     .hidden {
@@ -447,41 +325,28 @@
 </head>
 <body>
   <main class="card">
-    <!-- Loading -->
     <div id="loading-view" class="loader">
       <div class="spinner"></div>
       <span>Carregando seu acesso...</span>
     </div>
 
-    <!-- Login View -->
     <section id="login-view" class="hidden">
-      <div class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </div>
-
-      <div class="badge-row">
-        <span class="status-pill">
-          <span class="dot"></span>
-          Portal do Cliente
-        </span>
-      </div>
-
-      <div class="header">
-        <h1>Área do Cliente</h1>
-        <p>Entre com seu e-mail e senha para acessar a renovação</p>
+      <div class="tabs">
+        <button type="button" id="tab-login" class="tab-btn active">Já tenho acesso</button>
+        <button type="button" id="tab-register" class="tab-btn">Criar conta</button>
       </div>
 
       <div id="login-alert" class="alert alert-error" role="alert"></div>
 
       <form id="login-form">
+        <div class="header">
+          <h1>Área do Cliente</h1>
+          <p>Entre com seu e-mail e senha para acessar a renovação</p>
+        </div>
+
         <div class="form-group">
           <label for="email">E-mail</label>
-          <div class="input-wrap">
-            <input type="email" id="email" placeholder="seuemail@exemplo.com" required autocomplete="email" />
-          </div>
+          <input type="email" id="email" placeholder="seuemail@exemplo.com" required autocomplete="email" />
         </div>
 
         <div class="form-group">
@@ -489,15 +354,7 @@
             <label for="password">Senha</label>
             <button type="button" id="btn-reset-pass" class="link-btn">Esqueci minha senha</button>
           </div>
-          <div class="input-wrap">
-            <input type="password" id="password" class="has-toggle" placeholder="••••••••" required autocomplete="current-password" />
-            <button type="button" id="btn-toggle-pass" class="toggle-pass" aria-label="Mostrar ou ocultar senha">
-              <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-          </div>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
         </div>
 
         <button type="submit" id="btn-login" class="btn btn-primary">
@@ -505,79 +362,128 @@
         </button>
       </form>
 
-      <div class="footer-note">Acesso protegido por autenticação</div>
+      <form id="register-form" class="hidden">
+        <div class="header">
+          <h1>Criar Conta</h1>
+          <p>Cadastre com e-mail, contato (DDD + número) e senha</p>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-contato">Contato (DDD + número)</label>
+          <input type="tel" id="reg-contato" placeholder="(21) 98177-3804" required autocomplete="tel" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Senha</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password" />
+        </div>
+
+        <button type="submit" id="btn-register" class="btn btn-primary">
+          <span>Criar conta</span>
+        </button>
+      </form>
     </section>
 
-    <!-- Dashboard View -->
     <section id="dashboard-view" class="hidden">
-      <div class="brand-icon verified" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-      </div>
-
-      <div class="badge-row">
-        <span class="status-pill verified">
-          <span class="dot"></span>
-          Conta autenticada
-        </span>
-      </div>
-
       <div class="header">
         <h1>Renovação de Acesso</h1>
-        <p>Seu link exclusivo está pronto. Escolha uma opção abaixo</p>
+        <p>Gerencie seu teste e o link de renovação da conta</p>
       </div>
 
       <div id="dash-alert" class="alert" role="status"></div>
 
-      <div class="account-box">
-        <div class="account-avatar" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
+      <div class="access-info-box">
+        <div class="account-label">UID</div>
+        <div id="display-uid" class="access-value">-</div>
+      </div>
+
+      <div class="access-info-box">
+        <div class="account-label">E-mail</div>
+        <div id="display-email-desc" class="access-value">-</div>
+      </div>
+
+      <div class="access-info-box">
+        <div class="account-label">checkoutId</div>
+        <div id="display-checkout-id" class="access-value"></div>
+      </div>
+
+      <div id="creds-box" class="creds-box hidden">
+        <div class="creds-row">
+          <div>
+            <div class="account-label">Usuário</div>
+            <div id="display-usuario" class="access-value">-</div>
+          </div>
+          <div>
+            <div class="account-label">Senha</div>
+            <div id="display-senha" class="access-value">-</div>
+          </div>
         </div>
-        <div class="account-meta">
-          <div class="account-label">Conta conectada</div>
-          <div id="user-email" class="account-email">-</div>
+        <div>
+          <div class="account-label">Servidor</div>
+          <div id="display-servidor" class="access-value">-</div>
         </div>
       </div>
 
+      <div id="print-confirm-box" class="print-box hidden">
+        <p id="print-instrucao-text" class="print-text">
+          Tire um print da tela com seus dados e envie para o WhatsApp:
+          <span id="display-contato-envio" class="print-contact">(21) 98177-3804</span>
+        </p>
+        <a id="btn-abrir-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <span>Enviar print no WhatsApp</span>
+        </a>
+        <button type="button" id="btn-print-enviado" class="btn btn-secondary">
+          <span id="print-btn-label">Agora tirei um print e enviei para esse contato abaixo</span>
+        </button>
+      </div>
+
+      <div id="suporte-box" class="hidden">
+        <a id="btn-suporte-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span>Suporte</span>
+        </a>
+      </div>
+
+      <button type="button" id="btn-gerar-teste" class="btn btn-primary hidden">
+        <span>Gerar teste</span>
+      </button>
+
       <div id="actions-container" class="hidden">
         <a id="btn-go-site" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
           <span>Ir para site de renovação</span>
         </a>
-
         <button type="button" id="btn-copy-link" class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
           <span id="copy-btn-label">Copiar link</span>
         </button>
       </div>
 
       <button type="button" id="btn-logout" class="btn btn-outline">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-          <polyline points="16 17 21 12 16 7"></polyline>
-          <line x1="21" y1="12" x2="9" y2="12"></line>
-        </svg>
         <span>Sair da conta</span>
       </button>
     </section>
   </main>
 
+  <script>
+    setTimeout(function () {
+      const loading = document.getElementById("loading-view");
+      const login = document.getElementById("login-view");
+      const dash = document.getElementById("dashboard-view");
+      if (loading && !loading.classList.contains("hidden") && login && dash && dash.classList.contains("hidden")) {
+        loading.classList.add("hidden");
+        login.classList.remove("hidden");
+      }
+    }, 5000);
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
+      createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       sendPasswordResetEmail,
       onAuthStateChanged,
@@ -587,10 +493,8 @@
       getFirestore,
       doc,
       getDoc,
-      collection,
-      query,
-      where,
-      getDocs
+      setDoc,
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -602,6 +506,12 @@
       appId: "1:79477346307:web:ee091732cc1b0915565dbc"
     };
 
+    const API_URL = "https://wpsistemas.online/api/chatbot/e6Wn38E1K8/64vLbNLgGn";
+    const BASE_URL = "https://wpsistemas.online/#/checkout/pKDNXJN1Xl/";
+    const SERVIDOR_PADRAO = "http://projetotourov2.pro";
+    const WHATSAPP_NUMERO = "5521981773804";
+    const CONTATO_FORMATADO = "(21) 98177-3804";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -609,16 +519,44 @@
     const loadingView = document.getElementById("loading-view");
     const loginView = document.getElementById("login-view");
     const dashboardView = document.getElementById("dashboard-view");
+
+    const tabLogin = document.getElementById("tab-login");
+    const tabRegister = document.getElementById("tab-register");
     const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
-    const btnTogglePass = document.getElementById("btn-toggle-pass");
     const btnResetPass = document.getElementById("btn-reset-pass");
-    const eyeIcon = document.getElementById("eye-icon");
     const loginAlert = document.getElementById("login-alert");
     const btnLogin = document.getElementById("btn-login");
+
+    const regEmail = document.getElementById("reg-email");
+    const regContato = document.getElementById("reg-contato");
+    const regPassword = document.getElementById("reg-password");
+    const btnRegister = document.getElementById("btn-register");
+
     const dashAlert = document.getElementById("dash-alert");
-    const userEmailEl = document.getElementById("user-email");
+    const displayUid = document.getElementById("display-uid");
+    const displayEmailDesc = document.getElementById("display-email-desc");
+    const displayCheckoutId = document.getElementById("display-checkout-id");
+
+    const credsBox = document.getElementById("creds-box");
+    const displayUsuario = document.getElementById("display-usuario");
+    const displaySenha = document.getElementById("display-senha");
+    const displayServidor = document.getElementById("display-servidor");
+
+    const printConfirmBox = document.getElementById("print-confirm-box");
+    const displayContatoEnvio = document.getElementById("display-contato-envio");
+    const btnAbrirWhatsapp = document.getElementById("btn-abrir-whatsapp");
+    const btnPrintEnviado = document.getElementById("btn-print-enviado");
+    const printBtnLabel = document.getElementById("print-btn-label");
+
+    const suporteBox = document.getElementById("suporte-box");
+    const btnSuporteWhatsapp = document.getElementById("btn-suporte-whatsapp");
+
+    const btnGerarTeste = document.getElementById("btn-gerar-teste");
+
     const actionsContainer = document.getElementById("actions-container");
     const btnGoSite = document.getElementById("btn-go-site");
     const btnCopyLink = document.getElementById("btn-copy-link");
@@ -626,13 +564,38 @@
     const btnLogout = document.getElementById("btn-logout");
 
     let currentRenewalUrl = "";
+    let isNewSignup = false;
+    let pendingSignupContato = "";
 
-    btnTogglePass.addEventListener("click", () => {
-      const isPassword = passwordInput.type === "password";
-      passwordInput.type = isPassword ? "text" : "password";
-      eyeIcon.innerHTML = isPassword
-        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
-        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    displayContatoEnvio.textContent = CONTATO_FORMATADO;
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      hideAlert(loginAlert);
+    });
+
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      registerForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+      hideAlert(loginAlert);
+    });
+
+    regContato.addEventListener("input", () => {
+      const digits = regContato.value.replace(/\D/g, "").slice(0, 11);
+      if (digits.length <= 2) {
+        regContato.value = digits ? `(${digits}` : "";
+      } else if (digits.length <= 6) {
+        regContato.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length <= 10) {
+        regContato.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      } else {
+        regContato.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      }
     });
 
     function showError(element, message) {
@@ -652,133 +615,341 @@
       element.textContent = "";
     }
 
-    btnResetPass.addEventListener("click", async () => {
-      hideAlert(loginAlert);
-      const email = emailInput.value.trim();
+    function buildWhatsAppUrl(texto) {
+      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+    }
 
-      if (!email) {
-        showError(loginAlert, "Digite seu e-mail no campo acima para receber o link de redefinição.");
-        emailInput.focus();
-        return;
-      }
+    function buscarValor(obj, texto, chaves, regex) {
+      if (obj && typeof obj === "object") {
+        const fontes = [
+          obj, obj.data, obj.dados, obj.result,
+          obj.client, obj.cliente, obj.user, obj.usuario, obj.iptv, obj.line
+        ].filter(Boolean);
 
-      btnResetPass.disabled = true;
-      const originalLabel = btnResetPass.textContent;
-      btnResetPass.textContent = "Enviando...";
-
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showSuccess(
-          loginAlert,
-          "Se este e-mail estiver cadastrado, enviamos um link para redefinir a senha. Confira sua caixa de entrada e o spam."
-        );
-      } catch (error) {
-        console.error("Erro ao enviar e-mail de redefinição:", error);
-        if (error.code === "auth/invalid-email") {
-          showError(loginAlert, "Digite um endereço de e-mail válido.");
-        } else if (error.code === "auth/too-many-requests") {
-          showError(loginAlert, "Muitas solicitações. Aguarde alguns minutos e tente novamente.");
-        } else {
-          showSuccess(
-            loginAlert,
-            "Se este e-mail estiver cadastrado, enviamos um link para redefinir a senha. Confira sua caixa de entrada e o spam."
-          );
+        for (const fonte of fontes) {
+          for (const k of chaves) {
+            if (fonte[k] !== undefined && fonte[k] !== null && String(fonte[k]).trim() !== "") {
+              return String(fonte[k]).trim();
+            }
+          }
         }
-      } finally {
-        btnResetPass.disabled = false;
-        btnResetPass.textContent = originalLabel;
       }
-    });
+
+      if (typeof texto === "string" && regex) {
+        const m = texto.match(regex);
+        if (m && m[1]) return m[1].trim();
+      }
+
+      return "";
+    }
+
+    async function chamarPostGerarTeste(email, uid, contato) {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/plain, */*"
+        },
+        body: JSON.stringify({
+          email: email,
+          uid: uid,
+          contato: contato,
+          baseUrl: BASE_URL
+        })
+      });
+
+      const textoBruto = await resp.text();
+      let jsonObj = null;
+      try { jsonObj = JSON.parse(textoBruto); } catch {}
+
+      if (!resp.ok) {
+        throw new Error(`Erro na API POST (HTTP ${resp.status}).`);
+      }
+
+      const usuario = buscarValor(
+        jsonObj,
+        textoBruto,
+        ["usuario", "username", "user", "login"],
+        /(?:\*Usuário:\*|Usuário:|username["']?\s*[:=]\s*["']?)([^\n"']+)/i
+      );
+      const senha = buscarValor(
+        jsonObj,
+        textoBruto,
+        ["senha", "password", "pass"],
+        /(?:\*Senha:\*|Senha:|password["']?\s*[:=]\s*["']?)([^\n"']+)/i
+      );
+      const servidor = buscarValor(
+        jsonObj,
+        textoBruto,
+        ["servidor", "server", "host", "dns"],
+        /(?:\*Servidor:\*|Servidor:|server["']?\s*[:=]\s*["']?)([^\n"']+)/i
+      ) || SERVIDOR_PADRAO;
+
+      if (!usuario && !senha) {
+        throw new Error("A API não retornou usuário ou senha.");
+      }
+
+      return { usuario, senha, servidor };
+    }
 
     function buildRenewalUrl(baseUrl, checkoutId) {
-      const cleanBase = String(baseUrl || "").trim();
+      const cleanBase = String(baseUrl || BASE_URL).trim();
       const cleanCheckout = String(checkoutId || "").trim();
-
-      if (!cleanBase) return "";
-      if (!cleanCheckout) return cleanBase;
-
-      if (cleanBase.includes("{checkout}") || cleanBase.includes("{checkoutId}")) {
-        return cleanBase
-          .replace("{checkout}", encodeURIComponent(cleanCheckout))
-          .replace("{checkoutId}", encodeURIComponent(cleanCheckout));
-      }
-
+      if (!cleanCheckout) return "";
       if (cleanBase.endsWith("/") || cleanBase.endsWith("=") || cleanBase.endsWith("?")) {
         return `${cleanBase}${encodeURIComponent(cleanCheckout)}`;
       }
-
       return `${cleanBase}/${encodeURIComponent(cleanCheckout)}`;
     }
 
-    async function loadClientData(user) {
-      hideAlert(dashAlert);
-      actionsContainer.classList.add("hidden");
-      currentRenewalUrl = "";
+    function renderizarConta(user, data) {
+      const emailExibido = (data.email || user.email || "-").trim();
+      const baseUrl = data.baseUrl || BASE_URL;
+      const checkoutId = (data.checkoutId || "").trim();
+      const usuario = (data.usuario || data.username || "").trim();
+      const senha = (data.senha || data.password || "").trim();
+      const servidor = (data.servidor || (usuario || senha ? SERVIDOR_PADRAO : "")).trim();
+      const jaGerou = data.testeGerado === true || Boolean(usuario);
+      const printEnviado = data.printEnviado === true;
 
-      try {
-        let clientData = null;
+      displayUid.textContent = user.uid || "-";
+      displayEmailDesc.textContent = emailExibido;
+      displayCheckoutId.textContent = checkoutId;
 
-        const docRef = doc(db, "clientes_renovacao", user.uid);
-        const docSnap = await getDoc(docRef);
+      if (usuario || senha || servidor) {
+        displayUsuario.textContent = usuario || "-";
+        displaySenha.textContent = senha || "-";
+        displayServidor.textContent = servidor || "-";
+        credsBox.classList.remove("hidden");
+      } else {
+        credsBox.classList.add("hidden");
+      }
 
-        if (docSnap.exists()) {
-          clientData = docSnap.data();
-        } else if (user.email) {
-          const normalizedEmail = user.email.trim().toLowerCase();
-          const q = query(
-            collection(db, "clientes_renovacao"),
-            where("email", "==", normalizedEmail)
-          );
-          const querySnap = await getDocs(q);
-          if (!querySnap.empty) {
-            clientData = querySnap.docs[0].data();
-          }
-        }
+      if (jaGerou) {
+        const msgPrint =
+          `Olá! Seguem meus dados do teste e o print da tela:\n` +
+          `UID: ${user.uid}\n` +
+          `E-mail: ${emailExibido}\n` +
+          `Contato: ${data.contato || "-"}\n` +
+          `Usuário: ${usuario}\n` +
+          `Senha: ${senha}\n` +
+          `Servidor: ${servidor}`;
 
-        if (!clientData) {
-          showError(
-            dashAlert,
-            "Não encontramos um cadastro de renovação vinculado à sua conta."
-          );
-          return;
-        }
-
-        const baseUrl = clientData.baseUrl || "";
-        const checkoutId = clientData.checkoutId || clientData.checkout || "";
-        const fullUrl = buildRenewalUrl(baseUrl, checkoutId);
-
-        if (!fullUrl) {
-          showError(
-            dashAlert,
-            "Seu cadastro foi localizado, mas o link de renovação ainda não foi configurado."
-          );
-          return;
-        }
-
-        currentRenewalUrl = fullUrl;
-        btnGoSite.href = fullUrl;
-        actionsContainer.classList.remove("hidden");
-      } catch (error) {
-        console.error("Erro ao buscar dados no Firestore:", error);
-        showError(
-          dashAlert,
-          "Não foi possível carregar suas informações de renovação no momento."
+        btnAbrirWhatsapp.href = buildWhatsAppUrl(msgPrint);
+        btnSuporteWhatsapp.href = buildWhatsAppUrl(
+          `Olá! Preciso de suporte. UID: ${user.uid} | E-mail: ${emailExibido}`
         );
+
+        if (printEnviado) {
+          printConfirmBox.classList.add("hidden");
+          suporteBox.classList.remove("hidden");
+        } else {
+          printConfirmBox.classList.remove("hidden");
+          suporteBox.classList.add("hidden");
+        }
+      } else {
+        printConfirmBox.classList.add("hidden");
+        suporteBox.classList.add("hidden");
+      }
+
+      if (!jaGerou) {
+        btnGerarTeste.classList.remove("hidden");
+      } else {
+        btnGerarTeste.classList.add("hidden");
+      }
+
+      if (checkoutId) {
+        const fullUrl = buildRenewalUrl(baseUrl, checkoutId);
+        if (fullUrl) {
+          currentRenewalUrl = fullUrl;
+          btnGoSite.href = fullUrl;
+          actionsContainer.classList.remove("hidden");
+        }
+      } else {
+        actionsContainer.classList.add("hidden");
       }
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      loadingView.classList.add("hidden");
+    async function carregarConta(user, criarDocInicial = false, contatoCadastro = "") {
+      hideAlert(dashAlert);
+      actionsContainer.classList.add("hidden");
+      credsBox.classList.add("hidden");
+      printConfirmBox.classList.add("hidden");
+      suporteBox.classList.add("hidden");
+      btnGerarTeste.classList.add("hidden");
+      displayCheckoutId.textContent = "";
+      currentRenewalUrl = "";
 
-      if (user) {
-        loginView.classList.add("hidden");
+      const normalizedEmail = (user.email || "").trim().toLowerCase();
+      const docRef = doc(db, "clientes_renovacao", user.uid);
+      const docSnap = await getDoc(docRef);
+      let data = docSnap.exists() ? docSnap.data() : null;
+
+      if (!data || criarDocInicial) {
+        const novoRegistro = {
+          uid: user.uid,
+          email: normalizedEmail,
+          contato: contatoCadastro || data?.contato || "",
+          whatsapp: contatoCadastro || data?.whatsapp || "",
+          baseUrl: data?.baseUrl || BASE_URL,
+          checkoutId: data?.checkoutId || "",
+          usuario: data?.usuario || data?.username || "",
+          senha: data?.senha || data?.password || "",
+          servidor: data?.servidor || "",
+          testeGerado: Boolean(data?.testeGerado || data?.usuario || data?.username),
+          printEnviado: Boolean(data?.printEnviado),
+          criadoEm: data?.criadoEm || serverTimestamp(),
+          atualizadoEm: serverTimestamp()
+        };
+        await setDoc(docRef, novoRegistro, { merge: true });
+        data = { ...data, ...novoRegistro };
+      } else if (contatoCadastro && !data.contato) {
+        await setDoc(docRef, { contato: contatoCadastro, whatsapp: contatoCadastro }, { merge: true });
+        data = { ...data, contato: contatoCadastro, whatsapp: contatoCadastro };
+      }
+
+      renderizarConta(user, data);
+    }
+
+    btnGerarTeste.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      hideAlert(dashAlert);
+      btnGerarTeste.disabled = true;
+      btnGerarTeste.querySelector("span").textContent = "Gerando...";
+
+      try {
+        const normalizedEmail = (user.email || "").trim().toLowerCase();
+        const docRef = doc(db, "clientes_renovacao", user.uid);
+        const atualSnap = await getDoc(docRef);
+        const atual = atualSnap.exists() ? atualSnap.data() : {};
+
+        if (atual.testeGerado === true || Boolean(atual.usuario)) {
+          btnGerarTeste.classList.add("hidden");
+          showError(dashAlert, "Este e-mail já gerou um teste. Só é permitido gerar uma vez.");
+          return;
+        }
+
+        const resultado = await chamarPostGerarTeste(
+          normalizedEmail,
+          user.uid,
+          atual.contato || ""
+        );
+
+        await setDoc(docRef, {
+          uid: user.uid,
+          email: normalizedEmail,
+          contato: atual.contato || "",
+          whatsapp: atual.whatsapp || atual.contato || "",
+          baseUrl: atual.baseUrl || BASE_URL,
+          checkoutId: atual.checkoutId || "",
+          usuario: resultado.usuario,
+          senha: resultado.senha,
+          servidor: resultado.servidor,
+          testeGerado: true,
+          printEnviado: false,
+          atualizadoEm: serverTimestamp()
+        }, { merge: true });
+
+        showSuccess(dashAlert, "Teste gerado e salvo com sucesso!");
+        await carregarConta(user, false);
+      } catch (err) {
+        console.error("Erro ao gerar teste:", err);
+        showError(dashAlert, err.message || "Falha ao gerar teste.");
+      } finally {
+        btnGerarTeste.disabled = false;
+        btnGerarTeste.querySelector("span").textContent = "Gerar teste";
+      }
+    });
+
+    btnPrintEnviado.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      btnPrintEnviado.disabled = true;
+      printBtnLabel.textContent = "Salvando confirmação...";
+
+      try {
+        const docRef = doc(db, "clientes_renovacao", user.uid);
+        await setDoc(docRef, {
+          printEnviado: true,
+          printEnviadoEm: serverTimestamp()
+        }, { merge: true });
+
+        printConfirmBox.classList.add("hidden");
+        suporteBox.classList.remove("hidden");
+        showSuccess(dashAlert, `Confirmado! Envio registrado para ${CONTATO_FORMATADO}.`);
+      } catch (err) {
+        console.error("Erro ao confirmar print:", err);
+        showError(dashAlert, "Não foi possível registrar a confirmação do print.");
+      } finally {
+        btnPrintEnviado.disabled = false;
+        printBtnLabel.textContent = "Agora tirei um print e enviei para esse contato abaixo";
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      try {
+        if (user) {
+          const criarInicial = isNewSignup;
+          const contatoCadastro = pendingSignupContato;
+          isNewSignup = false;
+          pendingSignupContato = "";
+          loginView.classList.add("hidden");
+          dashboardView.classList.remove("hidden");
+          await carregarConta(user, criarInicial, contatoCadastro);
+        } else {
+          dashboardView.classList.add("hidden");
+          loginView.classList.remove("hidden");
+          hideAlert(loginAlert);
+        }
+      } catch (err) {
+        console.error("Erro:", err);
         dashboardView.classList.remove("hidden");
-        userEmailEl.textContent = user.email || "-";
-        await loadClientData(user);
-      } else {
-        dashboardView.classList.add("hidden");
-        loginView.classList.remove("hidden");
-        hideAlert(loginAlert);
+        showError(dashAlert, err.message || "Erro ao carregar conta.");
+      } finally {
+        loadingView.classList.add("hidden");
+      }
+    });
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(loginAlert);
+
+      const email = regEmail.value.trim().toLowerCase();
+      const contato = regContato.value.trim();
+      const digits = contato.replace(/\D/g, "");
+      const password = regPassword.value;
+
+      if (digits.length < 10) {
+        showError(loginAlert, "Informe um contato válido com DDD + número (ex.: 21 98177-3804).");
+        return;
+      }
+
+      btnRegister.disabled = true;
+      btnRegister.querySelector("span").textContent = "Criando conta...";
+
+      try {
+        isNewSignup = true;
+        pendingSignupContato = contato;
+        await createUserWithEmailAndPassword(auth, email, password);
+        registerForm.reset();
+      } catch (error) {
+        isNewSignup = false;
+        pendingSignupContato = "";
+        let msg = "Não foi possível criar a conta.";
+        if (error.code === "auth/email-already-in-use") {
+          msg = "Este e-mail já possui conta. Use a aba 'Já tenho acesso' para entrar.";
+        } else if (error.code === "auth/weak-password") {
+          msg = "A senha deve ter pelo menos 6 caracteres.";
+        } else if (error.code === "auth/invalid-email") {
+          msg = "E-mail inválido.";
+        }
+        showError(loginAlert, msg);
+      } finally {
+        btnRegister.disabled = false;
+        btnRegister.querySelector("span").textContent = "Criar conta";
       }
     });
 
@@ -795,16 +966,10 @@
       try {
         await signInWithEmailAndPassword(auth, email, password);
         loginForm.reset();
-        passwordInput.type = "password";
       } catch (error) {
-        console.error("Erro de login:", error);
-        let msg = "Não foi possível entrar. Verifique seu e-mail e senha.";
-        if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
-          msg = "E-mail ou senha incorretos.";
-        } else if (error.code === "auth/too-many-requests") {
-          msg = "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
-        } else if (error.code) {
-          msg = `Erro ao autenticar: ${error.code}`;
+        let msg = "E-mail ou senha incorretos.";
+        if (error.code === "auth/too-many-requests") {
+          msg = "Muitas tentativas. Aguarde alguns minutos.";
         }
         showError(loginAlert, msg);
       } finally {
@@ -812,6 +977,34 @@
         btnLogin.querySelector("span").textContent = "Entrar";
       }
     });
+
+    btnResetPass.addEventListener("click", async () => {
+      hideAlert(loginAlert);
+      const email = emailInput.value.trim();
+      if (!email) {
+        showError(loginAlert, "Digite seu e-mail para redefinir a senha.");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showError(loginAlert, "Se o e-mail existir, enviamos o link de redefinição.");
+      } catch {
+        showError(loginAlert, "Não foi possível enviar o e-mail de redefinição.");
+      }
+    });
+
+    async function copiarTexto(texto) {
+      try {
+        await navigator.clipboard.writeText(texto);
+      } catch {
+        const aux = document.createElement("textarea");
+        aux.value = texto;
+        document.body.appendChild(aux);
+        aux.select();
+        document.execCommand("copy");
+        document.body.removeChild(aux);
+      }
+    }
 
     function notifyCopied() {
       copyBtnLabel.textContent = "Link copiado!";
@@ -824,19 +1017,8 @@
 
     btnCopyLink.addEventListener("click", async () => {
       if (!currentRenewalUrl) return;
-
-      try {
-        await navigator.clipboard.writeText(currentRenewalUrl);
-        notifyCopied();
-      } catch (err) {
-        const tempInput = document.createElement("input");
-        tempInput.value = currentRenewalUrl;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        notifyCopied();
-      }
+      await copiarTexto(currentRenewalUrl);
+      notifyCopied();
     });
 
     btnLogout.addEventListener("click", async () => {
